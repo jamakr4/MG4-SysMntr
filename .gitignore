@@ -1,0 +1,21 @@
+*.iml
+.gradle
+.kotlin
+/.idea/
+.DS_Store
+build/
+captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# Local build/signing scripts and keys, taken from MG4-ABttrLnchr (never commit).
+/tools/
+*.pk8
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+*.idsig
+*.apk

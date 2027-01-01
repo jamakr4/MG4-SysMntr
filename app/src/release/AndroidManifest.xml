@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Release only: system UID for the platform-signed car build. Debug/emulator builds keep their own UID. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    android:sharedUserId="android.uid.system"
+    android:sharedUserMaxSdkVersion="32" />
