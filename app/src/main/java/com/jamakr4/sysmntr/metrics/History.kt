@@ -24,8 +24,10 @@ class History {
     val storageActive = Series()
     val storageRead = Series()
     val storageWrite = Series()
-    val networkReceived = Series()
-    val networkSent = Series()
+    val mobileReceived = Series()
+    val mobileSent = Series()
+    val wifiReceived = Series()
+    val wifiSent = Series()
     val gpu = Series()
     /** Rounds since the start; moves the grid along with the graph. */
     var ticks = 0
@@ -40,14 +42,18 @@ class History {
         storageActive.add(snapshot.storage.activePercent)
         storageRead.add(snapshot.storage.readBytesPerSecond)
         storageWrite.add(snapshot.storage.writeBytesPerSecond)
-        networkReceived.add(snapshot.network.receivedBytesPerSecond)
-        networkSent.add(snapshot.network.sentBytesPerSecond)
+        mobileReceived.add(snapshot.mobile.receivedBytesPerSecond)
+        mobileSent.add(snapshot.mobile.sentBytesPerSecond)
+        wifiReceived.add(snapshot.wifi.receivedBytesPerSecond)
+        wifiSent.add(snapshot.wifi.sentBytesPerSecond)
         gpu.add(snapshot.gpu.usage)
     }
 
     fun clear() {
         ticks = 0
         cores.clear()
-        listOf(cpu, memory, storageActive, storageRead, storageWrite, networkReceived, networkSent, gpu).forEach { it.clear() }
+        listOf(
+            cpu, memory, storageActive, storageRead, storageWrite, mobileReceived, mobileSent, wifiReceived, wifiSent, gpu,
+        ).forEach { it.clear() }
     }
 }

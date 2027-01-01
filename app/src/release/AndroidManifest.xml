@@ -7,4 +7,6 @@
 
     <!-- List the processes of all apps -->
     <uses-permission android:name="android.permission.REAL_GET_TASKS" tools:ignore="ProtectedPermissions" />
+    <!-- Data used this month -->
+    <uses-permission android:name="android.permission.READ_NETWORK_USAGE_HISTORY" tools:ignore="ProtectedPermissions" />
 </manifest>

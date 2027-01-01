@@ -1,6 +1,6 @@
 # Miscellaneous
 
-Status bar (outside temperature, time, Bluetooth, Wi-Fi, mobile network, USB) and general findings.
+Status bar (outside temperature, time, Bluetooth, USB) and general findings. The networks have their own pages: [tbox.md](tbox.md) and [wifi.md](wifi.md).
 Applies to SWI68 (`EH32_EU_P`).
 
 As of 2027-01-01. **[Confirmed]** proven in code or in the car, **[Likely]** well-founded, **[Open]** still to be checked.
@@ -10,8 +10,8 @@ As of 2027-01-01. **[Confirmed]** proven in code or in the car, **[Likely]** wel
 | Outside temperature | SAIC vehicle service, climate | 2 s |
 | Time | Android, `LocalTime.now()` | 10 s |
 | Bluetooth | Android | 3 s |
-| Wi-Fi | Android | 3 s |
-| Mobile network (2G/3G/4G, reception) | SAIC engineering service (T-Box) | 3 s |
+| Wi-Fi | Android, see [wifi.md](wifi.md) | 3 s |
+| Mobile network (2G/3G/4G, reception) | SAIC engineering service, see [tbox.md](tbox.md) | 3 s |
 | USB ports | SAIC media service | 3 s |
 
 Basic rule: **unknown is not "off".** Show unreadable values as "–" or not at all, never as off or no reception.
@@ -42,46 +42,6 @@ Comes from the vehicle hub, not from Android:
 - Connected if `getProfileConnectionState` returns `STATE_CONNECTED` for `HEADSET` **or** `A2DP`.
 - Permission: `BLUETOOTH`.
 
-## Wi-Fi
-
-Order of checks:
-
-1. `WifiManager.isWifiEnabled` is false: off
-2. No active network or no `TRANSPORT_WIFI`: not connected
-3. `NET_CAPABILITY_VALIDATED` present: connected, otherwise connected without internet
-
-- Permissions: `ACCESS_WIFI_STATE`, `ACCESS_NETWORK_STATE`.
-- The launcher shows the icon only while connected, because the car is hardly ever on Wi-Fi.
-- Throughput for the design: `TrafficStats` adds up all networks, `/proc/net/dev` is per interface. Interface name and readability: [Open]
-
-## Mobile network (GSM, 3G, 4G)
-
-The SIM is in the T-Box. The launcher therefore reads the SAIC service instead of Android's `TelephonyManager`:
-
-| | |
-|---|---|
-| Package | `com.saicmotor.service.engmode` |
-| Action | `com.saicmotor.service.engmode.EngineeringModeService` |
-| Entry point | `com.saicmotor.sdk.engmode.IEngineeringMode`, `getService("system_hardware")` = transaction `1` |
-| Hardware | `com.saicmotor.sdk.engmode.ISystemHardwareManager`, `getMobileNetworkInfoBean` = transaction `3` |
-
-The reply starts with an `int`: `0` = no data, so unknown. Then, in this order:
-
-| # | Field | Type |
-|---|---|---|
-| 1 | Operator | String |
-| 2 | Standard | int |
-| 3 | Signal strength | String |
-| 4 | Area code | int |
-| 5 | IMSI | String |
-| 6 | Roaming | int |
-| 7 | T-Box | int |
-
-- **Standard:** `1`, `3` = 2G · `2`, `4`, `5` = 3G · `6` = 4G · anything else = no network
-- **Bars:** from `0` = 0, from `3` = 1, from `5` = 2, from `8` = 3, from `12` = 4
-- **No network:** T-Box `≤ 0`, or strength is missing, not a number or `99`
-- **IMSI:** uniquely identifies the SIM. Only read past it; never display, store or log it.
-
 ## USB ports
 
 - Package `com.saicmotor.service.media`, service `com.saicmotor.service.media.MediaService`, action `com.saicmotor.service.media.MUSIC_PLAYER_ACTION`
@@ -102,6 +62,7 @@ The reply starts with an `int`: `0` = no data, so unknown. Then, in this order:
 - The release build runs as `android.uid.system` with the platform signature, the debug build with its own UID. Some system values are therefore missing in the debug build.
 - The system UID does not mean full access: SELinux can still block `/proc` and `/sys` files.
 - ADB is locked in the test car. Install from a FAT32 stick; diagnostics need a screen inside the app.
+- Full screen: the SAIC bar at the side is the system's navigation bar. OEM components bring it and the status bar back, sometimes without a focus change, so hiding them once is not enough. `Fullscreen.kt` hides them again on focus, visibility and inset changes and retries every 500 ms until they are gone. A dialog or `PopupWindow` is a window of its own and brings the bars back, so menus have to be views inside the activity.
 - The home button sits right below the display, so the app does not need its own.
 
 ## Speed

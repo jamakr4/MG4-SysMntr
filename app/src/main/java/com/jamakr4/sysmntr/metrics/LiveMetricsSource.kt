@@ -14,15 +14,19 @@ class LiveMetricsSource(context: Context) : MetricsSource {
     private val gpu = GpuReader(thermal)
     private val processes = ProcessReader(context)
 
-    override fun sample(slow: Boolean, withProcesses: Boolean) = Snapshot(
-        cpu = attempt { cpu.read(slow) } ?: CpuMetrics(),
-        memory = attempt { memory.read() } ?: MemoryMetrics(),
-        storage = attempt { storage.read() } ?: StorageMetrics(),
-        network = attempt { network.read() } ?: NetworkMetrics(),
-        gpu = attempt { gpu.read(slow) } ?: GpuMetrics(),
-        uptimeMs = SystemClock.elapsedRealtime(),
-        processes = if (withProcesses) attempt { processes.read() } else null,
-    )
+    override fun sample(slow: Boolean, withProcesses: Boolean): Snapshot {
+        val networks = attempt { network.read() }
+        return Snapshot(
+            cpu = attempt { cpu.read(slow) } ?: CpuMetrics(),
+            memory = attempt { memory.read() } ?: MemoryMetrics(),
+            storage = attempt { storage.read() } ?: StorageMetrics(),
+            mobile = networks?.mobile ?: NetworkMetrics(),
+            wifi = networks?.wifi ?: NetworkMetrics(),
+            gpu = attempt { gpu.read(slow) } ?: GpuMetrics(),
+            uptimeMs = SystemClock.elapsedRealtime(),
+            processes = if (withProcesses) attempt { processes.read() } else null,
+        )
+    }
 
     override fun diagnostics() = buildString {
         appendLine("Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT}), ${Build.HARDWARE}, ${Build.DEVICE}, ${Build.DISPLAY}")

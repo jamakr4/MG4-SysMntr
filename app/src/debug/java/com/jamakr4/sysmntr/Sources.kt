@@ -39,9 +39,13 @@ private class DemoMetricsSource(private val live: MetricsSource) : MetricsSource
                 24_300_000_000, 5_900_000_000, (noise(1f) + burst / 2) * 1e6f, (noise(.6f) + burst) * 1e6f,
                 (2 + burst * 2 + noise(3f)).coerceIn(0f, 100f), 1.2f + burst / 10, "mmcblk0", 31_000_000_000,
             ),
-            network = NetworkMetrics(
-                Transport.WIFI, "wlan0", "192.168.43.21", (4 + noise(3f)) * 125_000, (.6f + noise(.6f)) * 125_000,
-                84_000_000L + n * 600_000, 11_000_000L + n * 90_000,
+            mobile = NetworkMetrics(
+                true, false, "tbox0", "192.168.225.47", (.3f + noise(.5f)) * 125_000, (.1f + noise(.2f)) * 125_000,
+                37_000_000L + n * 60_000, 9_000_000L + n * 25_000, DataUsage(1_180_000_000, 164_000_000),
+            ),
+            wifi = NetworkMetrics(
+                true, true, "wlan0", "192.168.43.21", (4 + noise(3f)) * 125_000, (.6f + noise(.6f)) * 125_000,
+                84_000_000L + n * 600_000, 11_000_000L + n * 90_000, DataUsage(3_420_000_000, 410_000_000),
             ),
             gpu = GpuMetrics((24 + 9 * sin(n / 5f) + noise(10f)).coerceIn(0f, 100f), 450, 54f),
             uptimeMs = 10_020_000 + System.currentTimeMillis() - startedAt,

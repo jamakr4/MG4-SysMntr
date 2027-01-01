@@ -9,7 +9,7 @@ A system monitor for the MG4 infotainment, inspired by the Windows 10 Task Manag
 
 ## Features
 
-- **Performance:** CPU (total and per core), memory, storage and network with a 60-second history; GPU if the driver reveals its usage
+- **Performance:** CPU (total and per core), memory, storage, mobile network (T-Box) and Wi-Fi with a 60-second history and the data used this month; GPU if the driver reveals its usage
 - **Processes:** sortable list with CPU and memory usage (read only)
 - **Status bar:** outside temperature, time, Bluetooth, Wi-Fi and mobile network
 - **Diagnostics:** long-press the clock to see which data sources are readable
@@ -20,7 +20,7 @@ A system monitor for the MG4 infotainment, inspired by the Windows 10 Task Manag
 
 **Performance:** every resource has its own history and details
 
-![Switching between CPU, cores, memory, storage, network and GPU](images/resources.gif)
+![Switching between CPU, cores, memory, storage, mobile network, Wi-Fi and GPU](images/resources.gif)
 
 **Processes:** what is running and what it uses
 

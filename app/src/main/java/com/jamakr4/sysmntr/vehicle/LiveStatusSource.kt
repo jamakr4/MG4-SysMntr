@@ -30,7 +30,7 @@ object MobileMath {
     }
 }
 
-/** Reads the status bar values every three seconds. See docs/misc.md for the SAIC contracts. */
+/** Reads the status bar values every three seconds. See docs/misc.md and docs/tbox.md for the SAIC contracts. */
 class LiveStatusSource(context: Context, private val onState: (StatusState) -> Unit) : StatusSource {
     private val app = context.applicationContext
     private val main = Handler(Looper.getMainLooper())

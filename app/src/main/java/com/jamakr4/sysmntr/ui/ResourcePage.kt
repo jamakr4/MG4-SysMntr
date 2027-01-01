@@ -4,11 +4,13 @@ import android.content.Context
 import android.os.Build
 import com.jamakr4.sysmntr.R
 import com.jamakr4.sysmntr.metrics.History
+import com.jamakr4.sysmntr.metrics.NetworkMetrics
+import com.jamakr4.sysmntr.metrics.Series
 import com.jamakr4.sysmntr.metrics.Snapshot
-import com.jamakr4.sysmntr.metrics.Transport
+import com.jamakr4.sysmntr.vehicle.MobileState
 import java.util.Locale
 
-enum class Resource { CPU, MEMORY, STORAGE, NETWORK, GPU }
+enum class Resource { CPU, MEMORY, STORAGE, MOBILE, WIFI, GPU }
 
 class Chart(
     val label: String,
@@ -44,11 +46,24 @@ class ResourcePages(private val context: Context) {
     private val locale: Locale = context.resources.configuration.locales[0]
     private val format = Format(locale)
 
-    fun build(snapshot: Snapshot, history: History): List<ResourcePage> = listOfNotNull(
+    fun build(snapshot: Snapshot, history: History, mobile: MobileState): List<ResourcePage> = listOfNotNull(
         cpu(snapshot, history),
         memory(snapshot, history),
         storage(snapshot, history),
-        network(snapshot, history),
+        network(
+            Resource.MOBILE, R.string.mobile, R.color.graph_mobile, text(R.string.t_box), snapshot.mobile,
+            history.mobileReceived, history.mobileSent,
+            // The interface can be up without reception; only the T-Box itself knows whether there is a network.
+            connection = mobile.type ?: if (mobile.noService) text(R.string.no_service) else Format.NONE,
+        ),
+        network(
+            Resource.WIFI, R.string.wifi, R.color.graph_wifi, null, snapshot.wifi, history.wifiReceived, history.wifiSent,
+            connection = when (snapshot.wifi.connected) {
+                true -> text(R.string.connected)
+                false -> text(R.string.not_connected)
+                null -> Format.NONE
+            },
+        ),
         // No public API: the tile only exists where the driver reveals the usage.
         if (snapshot.gpu.usage != null) gpu(snapshot, history) else null,
     )
@@ -142,35 +157,38 @@ class ResourcePages(private val context: Context) {
         )
     }
 
-    private fun network(snapshot: Snapshot, history: History): ResourcePage {
-        val network = snapshot.network
-        val received = history.networkReceived.values
-        val sent = history.networkSent.values
-        // The graph holds bytes per second; the axis steps are in MBit/s.
+    private fun network(
+        resource: Resource, title: Int, color: Int, device: String?, network: NetworkMetrics,
+        receivedSeries: Series, sentSeries: Series, connection: String,
+    ): ResourcePage {
+        val received = receivedSeries.values
+        val sent = sentSeries.values
+        // The graph holds bytes per second; the axis steps are in Mbit/s.
         val max = Format.axisMax(125_000f, received, sent)
         val chart = Chart(text(R.string.throughput), format.decimal(max * 8 / 1e6f, 0, "Mbit/s"), max, received, sent)
-        val connection = when (network.transport) {
-            Transport.WIFI -> text(R.string.wifi)
-            Transport.MOBILE -> text(R.string.mobile)
-            Transport.ETHERNET -> text(R.string.ethernet)
-            Transport.OTHER -> text(R.string.other)
-            Transport.NONE -> text(R.string.not_connected)
-        }
         return ResourcePage(
-            Resource.NETWORK, text(R.string.network), connection,
-            "↓${Format.NBSP}${format.decimal(network.receivedBytesPerSecond?.times(8 / 1e6f), 1, "")}" +
+            resource, text(title), join(device, network.interfaceName),
+            if (resource == Resource.WIFI && network.connected == false) connection
+            else "↓${Format.NBSP}${format.decimal(network.receivedBytesPerSecond?.times(8 / 1e6f), 1, "")}" +
                 "↑${Format.NBSP}${format.megabitsPerSecond(network.sentBytesPerSecond)}",
-            context.getColor(R.color.graph_network), chart, listOf(chart),
+            context.getColor(color), chart, listOf(chart),
             listOf(
                 Stat(text(R.string.receive), format.megabitsPerSecond(network.receivedBytesPerSecond), Mark.SOLID),
                 Stat(text(R.string.send), format.megabitsPerSecond(network.sentBytesPerSecond), Mark.DASHED),
                 Stat(text(R.string.connection), connection),
-                Stat(text(R.string.received_total), format.bytes(network.receivedBytes)),
-                Stat(text(R.string.sent_total), format.bytes(network.sentBytes)),
+                Stat(text(R.string.this_month), format.bytes(network.month?.let { it.received + it.sent })),
+                Stat(text(R.string.since_start), format.bytes(sum(network.receivedBytes, network.sentBytes))),
+                Stat(text(R.string.used_for_internet), when (network.active) {
+                    true -> text(R.string.yes)
+                    false -> text(R.string.no)
+                    null -> Format.NONE
+                }),
             ),
             listOf(
                 Stat(text(R.string.adapter), network.interfaceName ?: Format.NONE),
                 Stat(text(R.string.ipv4), network.address ?: Format.NONE),
+                Stat(text(R.string.month_received), format.bytes(network.month?.received)),
+                Stat(text(R.string.month_sent), format.bytes(network.month?.sent)),
             ),
         )
     }
@@ -193,6 +211,7 @@ class ResourcePages(private val context: Context) {
     private fun percentChart(label: Int, values: FloatArray, weight: Float = 1f) =
         Chart(text(label), format.percent(100f), 100f, values, weight = weight)
 
+    private fun sum(a: Long?, b: Long?): Long? = if (a == null || b == null) null else a + b
     private fun join(vararg parts: String?) = parts.filterNotNull().joinToString(" · ")
     private fun text(id: Int) = context.getString(id)
 }

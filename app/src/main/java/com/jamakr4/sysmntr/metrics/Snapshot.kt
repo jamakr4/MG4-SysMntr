@@ -5,7 +5,8 @@ data class Snapshot(
     val cpu: CpuMetrics = CpuMetrics(),
     val memory: MemoryMetrics = MemoryMetrics(),
     val storage: StorageMetrics = StorageMetrics(),
-    val network: NetworkMetrics = NetworkMetrics(),
+    val mobile: NetworkMetrics = NetworkMetrics(),
+    val wifi: NetworkMetrics = NetworkMetrics(),
     val gpu: GpuMetrics = GpuMetrics(),
     val uptimeMs: Long = 0,
     /** Only filled while the processes tab is open; null = not measured in this round. */
@@ -52,16 +53,19 @@ data class StorageMetrics(
 )
 
 data class NetworkMetrics(
-    val transport: Transport = Transport.NONE,
+    val connected: Boolean? = null,
+    /** The system currently uses this network for internet traffic. */
+    val active: Boolean? = null,
     val interfaceName: String? = null,
     val address: String? = null,
     val receivedBytesPerSecond: Float? = null,
     val sentBytesPerSecond: Float? = null,
+    /** Since the last restart. */
     val receivedBytes: Long? = null,
     val sentBytes: Long? = null,
+    /** Since the first of the month. */
+    val month: DataUsage? = null,
 )
-
-enum class Transport { NONE, WIFI, MOBILE, ETHERNET, OTHER }
 
 data class GpuMetrics(
     val usage: Float? = null,

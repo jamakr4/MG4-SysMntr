@@ -57,7 +57,7 @@ class MonitorView(private val ui: Ui, private val model: MonitorViewModel) : Fra
         diagnostics.visible(model.tab == Tab.DIAGNOSTICS)
         when (model.tab) {
             Tab.PERFORMANCE -> performance.render(
-                pages.build(model.snapshot, model.history), model.resource, model.coresShown, model.history.ticks,
+                pages.build(model.snapshot, model.history, model.status.mobile), model.resource, model.coresShown, model.history.ticks,
             )
             Tab.PROCESSES -> processes.render(model.processes, model.sort, model.snapshot)
             Tab.DIAGNOSTICS -> diagnosticsText.show(model.diagnostics ?: context.getString(R.string.measuring))

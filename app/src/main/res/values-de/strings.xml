@@ -7,7 +7,6 @@
     <string name="cpu">CPU</string>
     <string name="memory">Arbeitsspeicher</string>
     <string name="storage">Speicher</string>
-    <string name="network">Netzwerk</string>
     <string name="gpu">GPU</string>
 
     <string name="sixty_seconds">60 Sekunden</string>
@@ -53,13 +52,19 @@
     <string name="throughput">Durchsatz</string>
     <string name="receive">Empfangen</string>
     <string name="send">Senden</string>
-    <string name="received_total">Empfangen gesamt</string>
-    <string name="sent_total">Gesendet gesamt</string>
+    <string name="this_month">Dieser Monat</string>
+    <string name="since_start">Seit Start</string>
+    <string name="month_received">Empfangen (Monat)</string>
+    <string name="month_sent">Gesendet (Monat)</string>
     <string name="connection">Verbindung</string>
     <string name="wifi">WLAN</string>
     <string name="mobile">Mobilfunk</string>
-    <string name="ethernet">Ethernet</string>
-    <string name="other">Andere</string>
+    <string name="t_box">T-Box</string>
+    <string name="no_service">Kein Netz</string>
+    <string name="connected">Verbunden</string>
+    <string name="used_for_internet">Fürs Internet genutzt</string>
+    <string name="yes">Ja</string>
+    <string name="no">Nein</string>
     <string name="not_connected">Nicht verbunden</string>
     <string name="adapter">Adapter</string>
     <string name="ipv4">IPv4-Adresse</string>

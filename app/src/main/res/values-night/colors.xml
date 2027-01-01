@@ -14,6 +14,7 @@
     <color name="graph_cpu">#80ADDE</color>
     <color name="graph_memory">#B9A2E3</color>
     <color name="graph_storage">#75BC92</color>
-    <color name="graph_network">#E9B96E</color>
+    <color name="graph_mobile">#E58FB0</color>
+    <color name="graph_wifi">#E9B96E</color>
     <color name="graph_gpu">#6CC3CB</color>
 </resources>
