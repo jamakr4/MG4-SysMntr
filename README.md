@@ -1,8 +1,27 @@
-# MG4-SysMntr
+<img src="images/app-icon.svg" alt="MG4-SysMntr app icon" width="140" align="left" hspace="20" vspace="6">
 
-A system monitor for the MG4 infotainment, inspired by the Windows 10 Task Manager and styled like [ABettrLnchr](https://github.com/jamakr4/MG4-ABttrLnchr).
+**MG4-SysMntr: a task manager for the MG4 EV infotainment.**
 
-![CPU usage over the last 60 seconds](images/performance.gif)
+See what the head unit is doing: CPU, memory, storage, mobile network and Wi-Fi with live graphs, plus a list of running processes. The layout follows the Windows 10 Task Manager, the look follows [ABettrLnchr](https://github.com/jamakr4/MG4-ABttrLnchr), and everything is sized for the car's wide display.
+
+<br clear="left">
+
+<p align="center">
+  <img alt="Status" src="https://img.shields.io/badge/status-early%20version-d4aa00">
+  <img alt="Platform" src="https://img.shields.io/badge/platform-MG4%20AAOS%209-0a7f5a">
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-GPL--3.0-bd2c00"></a>
+  <img alt="Languages" src="https://img.shields.io/badge/languages-EN%20%7C%20DE-4c566a">
+  <img alt="Stars" src="https://img.shields.io/github/stars/jamakr4/MG4-SysMntr">
+</p>
+
+
+<p align="center">
+  <a href="docs"><strong>Technical Notes</strong></a>
+</p>
+
+<p align="center">
+  <img src="images/performance.gif" alt="CPU usage over the last 60 seconds" width="100%">
+</p>
 
 > [!NOTE]
 > Early version. Which values are readable on the car is still being checked; anything unreadable is shown as "–".
