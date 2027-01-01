@@ -1,5 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Same palette as ABettrLnchr. -->
 <resources>
-    <color name="app_background">#FFFFFF</color>
+    <color name="transparent">#00000000</color>
     <color name="icon_background">#184279</color>
+    <color name="accent">#184279</color>
+    <color name="on_accent">#FFFFFF</color>
+
+    <color name="app_background">#FFFFFF</color>
+    <color name="panel">#FAFBFC</color>
+    <color name="surface">#EEF1F4</color>
+    <color name="control">#EAF0F4</color>
+    <color name="line">#E1E7EB</color>
+    <color name="text">#303941</color>
+    <color name="text_secondary">#5B6670</color>
+    <color name="status">#74808C</color>
+    <color name="status_inactive">#B4BCC3</color>
+    <color name="signal_inactive">#DDE2E6</color>
+
+    <color name="graph_cpu">#214E80</color>
+    <color name="graph_memory">#6A4C9C</color>
+    <color name="graph_storage">#3A7D5A</color>
+    <color name="graph_network">#A96C1E</color>
+    <color name="graph_gpu">#1D7680</color>
 </resources>

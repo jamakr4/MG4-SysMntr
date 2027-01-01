@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="processes">Prozesse</string>
+    <string name="performance">Leistung</string>
+    <string name="measuring">Wird gemessen …</string>
+
+    <string name="cpu">CPU</string>
+    <string name="memory">Arbeitsspeicher</string>
+    <string name="storage">Speicher</string>
+    <string name="network">Netzwerk</string>
+    <string name="gpu">GPU</string>
+
+    <string name="sixty_seconds">60 Sekunden</string>
+    <string name="total">Gesamt</string>
+    <string name="core_view">Kerne</string>
+    <string name="core">Kern %1$d</string>
+    <string name="usage">Auslastung</string>
+    <string name="usage_percent">Auslastung in %</string>
+    <string name="clock">Takt</string>
+    <string name="max_clock">Max. Takt</string>
+    <string name="temperature">Temperatur</string>
+    <string name="load">Last (1 min)</string>
+    <string name="threads">Threads</string>
+    <string name="uptime">Betriebszeit</string>
+    <string name="cores">Kerne</string>
+    <string name="system">System</string>
+
+    <string name="memory_usage">Speicherauslastung</string>
+    <string name="composition">Zusammensetzung</string>
+    <string name="in_use">In Verwendung</string>
+    <string name="available">Verfügbar</string>
+    <string name="cache">Cache</string>
+    <string name="free">Frei</string>
+    <string name="zram_used">zRAM belegt</string>
+    <string name="zram_size">zRAM</string>
+    <string name="memory_pressure">Speicherdruck</string>
+    <string name="pressure_normal">Normal</string>
+    <string name="pressure_high">Hoch</string>
+    <string name="usable">Für System nutzbar</string>
+
+    <string name="internal_storage">Interner Speicher</string>
+    <string name="active_time">Aktive Zeit</string>
+    <string name="transfer_rate">Übertragungsrate</string>
+    <string name="read">Lesen</string>
+    <string name="write">Schreiben</string>
+    <string name="response_time">Antwortzeit</string>
+    <string name="used">Belegt</string>
+    <string name="free_format">%1$s frei</string>
+    <string name="capacity">Kapazität</string>
+    <string name="data_partition">Datenpartition</string>
+    <string name="type">Typ</string>
+
+    <string name="throughput">Durchsatz</string>
+    <string name="receive">Empfangen</string>
+    <string name="send">Senden</string>
+    <string name="received_total">Empfangen gesamt</string>
+    <string name="sent_total">Gesendet gesamt</string>
+    <string name="connection">Verbindung</string>
+    <string name="wifi">WLAN</string>
+    <string name="mobile">Mobilfunk</string>
+    <string name="ethernet">Ethernet</string>
+    <string name="other">Andere</string>
+    <string name="not_connected">Nicht verbunden</string>
+    <string name="adapter">Adapter</string>
+    <string name="ipv4">IPv4-Adresse</string>
+
+    <string name="name">Name</string>
+    <string name="type_app">App</string>
+    <string name="type_system">System</string>
+</resources>

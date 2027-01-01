@@ -1,4 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="app_background">#121212</color>
+    <color name="panel">#17191B</color>
+    <color name="surface">#1D2125</color>
+    <color name="control">#262A2E</color>
+    <color name="line">#303438</color>
+    <color name="text">#EDF1F4</color>
+    <color name="text_secondary">#9DA7AF</color>
+    <color name="status">#ADB7C0</color>
+    <color name="status_inactive">#616C76</color>
+    <color name="signal_inactive">#46515B</color>
+
+    <color name="graph_cpu">#80ADDE</color>
+    <color name="graph_memory">#B9A2E3</color>
+    <color name="graph_storage">#75BC92</color>
+    <color name="graph_network">#E9B96E</color>
+    <color name="graph_gpu">#6CC3CB</color>
 </resources>
