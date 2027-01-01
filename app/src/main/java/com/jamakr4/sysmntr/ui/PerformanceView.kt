@@ -191,10 +191,11 @@ private class StatView(private val ui: Ui) : LinearLayout(ui.context) {
 
     init {
         addView(mark, ui.lp(4, 56))
+        // Takes the whole cell: with a wrapping column the label would be cut to the width of the value.
         addView(ui.column().apply {
             addView(label)
             addView(value, ui.lp(Ui.WRAP, Ui.WRAP, top = 3))
-        })
+        }, ui.lp(0, Ui.WRAP, 1f))
     }
 
     fun render(stat: Stat?, color: Int) {
