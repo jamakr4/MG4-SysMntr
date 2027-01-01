@@ -16,9 +16,10 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         model = ViewModelProvider(this)[MonitorViewModel::class.java]
         setContentView(R.layout.activity_main)
-        fullscreen = Fullscreen(window)
+        val root = findViewById<FrameLayout>(R.id.main)
+        fullscreen = Fullscreen(window, root)
         val view = MonitorView(Ui(this), model)
-        findViewById<FrameLayout>(R.id.main).addView(view)
+        root.addView(view)
         model.onChange = view::render
         view.render()
     }
@@ -28,6 +29,16 @@ class MainActivity : AppCompatActivity() {
         model.start()
     }
 
+    override fun onResume() {
+        super.onResume()
+        fullscreen.onResume()
+    }
+
+    override fun onPause() {
+        fullscreen.onPause()
+        super.onPause()
+    }
+
     override fun onStop() {
         if (!isChangingConfigurations) model.stop()
         super.onStop()
@@ -35,7 +46,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
-        if (hasFocus) fullscreen.apply()
+        fullscreen.onFocusChanged(hasFocus)
     }
 
     override fun onDestroy() {
