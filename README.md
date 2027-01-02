@@ -7,13 +7,16 @@ See what the head unit is doing: CPU, memory, storage, mobile network and Wi-Fi 
 <br clear="left">
 
 <p align="center">
-  <img alt="Status" src="https://img.shields.io/badge/status-early%20version-d4aa00">
+  <a href="https://github.com/jamakr4/MG4-SysMntr/releases"><img alt="Current release" src="https://img.shields.io/github/v/release/jamakr4/MG4-SysMntr?include_prereleases&sort=date&label=release&color=1f6feb"></a>
   <img alt="Platform" src="https://img.shields.io/badge/platform-MG4%20AAOS%209-0a7f5a">
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-GPL--3.0-bd2c00"></a>
   <img alt="Languages" src="https://img.shields.io/badge/languages-EN%20%7C%20DE-4c566a">
   <img alt="Stars" src="https://img.shields.io/github/stars/jamakr4/MG4-SysMntr">
 </p>
 
+<p align="center">
+  <a href="https://github.com/jamakr4/MG4-SysMntr/releases"><img alt="Download latest APK" src="https://img.shields.io/badge/Download%20Latest%20APK-1F6FEB?style=for-the-badge&logo=android&logoColor=white&logoWidth=24"></a>
+</p>
 
 <p align="center">
   <a href="docs"><strong>Technical Notes</strong></a>
