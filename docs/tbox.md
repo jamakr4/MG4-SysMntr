@@ -1,6 +1,6 @@
 # T-Box (mobile network)
 
-As of 2027-01-01. **[Confirmed]** proven in code or in the car, **[Likely]** well-founded, **[Open]** still to be checked.
+As of 2027-01-02. **[Confirmed]** proven in code or in the car, **[Likely]** well-founded, **[Open]** still to be checked.
 
 The T-Box holds the eSIM and provides the car's mobile connection. To the head unit it is a separate network next to its own [Wi-Fi](wifi.md).
 
@@ -19,8 +19,8 @@ The T-Box holds the eSIM and provides the car's mobile connection. To the head u
 
 | Value | Source | Status |
 |---|---|---|
-| Received, sent | `/proc/net/dev` for `tbox0`, else the non-public `TrafficStats.getRxBytes(iface)` / `getTxBytes(iface)` | [Open], readability in the car |
-| Data used this month | `NetworkStatsManager`, see below | [Confirmed] in a car by [MG4Control](https://github.com/SliDeeN/MG4Control) |
+| Received, sent | `/proc/net/dev` for `tbox0`, else the non-public `TrafficStats.getRxBytes(iface)` / `getTxBytes(iface)` | works in the car [Confirmed] |
+| Data used this month | `NetworkStatsManager`, see below | works in the car [Confirmed], same call as [MG4Control](https://github.com/SliDeeN/MG4Control) |
 | Used for internet | compare with `ConnectivityManager.getActiveNetwork()` | public API |
 | IPv4 address | `LinkProperties.getLinkAddresses()` | public API |
 | Network type, reception | SAIC engineering service, see below | implemented in the launcher [Confirmed] |

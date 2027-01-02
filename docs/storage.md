@@ -1,16 +1,16 @@
 # Storage
 
-As of 2027-01-01. **[Confirmed]** proven in code or in the car, **[Likely]** well-founded, **[Open]** still to be checked.
+As of 2027-01-02. **[Confirmed]** proven in code or in the car, **[Likely]** well-founded, **[Open]** still to be checked.
 
 ## Internal storage
 
-Type and size are [Open]. "eMMC, 32 GB" in the design is a placeholder.
+Type and chip size are [Open]. The data partition has 10.0 GB. [Confirmed]
 
 | Value | Source | Status |
 |---|---|---|
-| Used, free | `StatFs("/data")`: `getTotalBytes()`, `getAvailableBytes()` | public API, used for USB in the 360 camera app |
-| Read, write | `/proc/diskstats`, difference in sectors × 512 bytes | [Open] |
-| Active time | `/proc/diskstats`, field "ms spent doing I/O" / elapsed time | [Open] |
+| Used, free | `StatFs("/data")`: `getTotalBytes()`, `getAvailableBytes()` | works in the car [Confirmed] |
+| Read, write | `/proc/diskstats`, difference in sectors × 512 bytes | **not readable** in the car [Confirmed] |
+| Active time | `/proc/diskstats`, field "ms spent doing I/O" / elapsed time | **not readable** in the car [Confirmed] |
 | Type | device name: `mmcblk*` = eMMC, `sd*` = UFS or USB | [Open] |
 | Throughput per process | `/proc/<pid>/io` | [Open], same obstacle as for the CPU |
 

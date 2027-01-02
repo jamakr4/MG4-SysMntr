@@ -3,7 +3,7 @@
 Status bar (outside temperature, time, Bluetooth, USB) and general findings. The networks have their own pages: [tbox.md](tbox.md) and [wifi.md](wifi.md).
 Applies to SWI68 (`EH32_EU_P`).
 
-As of 2027-01-01. **[Confirmed]** proven in code or in the car, **[Likely]** well-founded, **[Open]** still to be checked.
+As of 2027-01-02. **[Confirmed]** proven in code or in the car, **[Likely]** well-founded, **[Open]** still to be checked.
 
 | Value | Source | Interval in the launcher |
 |---|---|---|

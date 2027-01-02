@@ -1,6 +1,6 @@
 # Wi-Fi
 
-As of 2027-01-01. **[Confirmed]** proven in code or in the car, **[Likely]** well-founded, **[Open]** still to be checked.
+As of 2027-01-02. **[Confirmed]** proven in code or in the car, **[Likely]** well-founded, **[Open]** still to be checked.
 
 The head unit's own Wi-Fi, independent of the mobile connection of the [T-Box](tbox.md).
 
@@ -8,7 +8,7 @@ The head unit's own Wi-Fi, independent of the mobile connection of the [T-Box](t
 
 | | |
 |---|---|
-| Interface | `wlan0` [Likely] |
+| Interface | `wlan0` [Confirmed] |
 | Type in Android | Wi-Fi |
 | Address | DHCP |
 
@@ -18,7 +18,7 @@ The head unit's own Wi-Fi, independent of the mobile connection of the [T-Box](t
 
 | Value | Source | Status |
 |---|---|---|
-| Received, sent | `/proc/net/dev` for `wlan0`, else the non-public `TrafficStats.getRxBytes(iface)` / `getTxBytes(iface)` | [Open], readability in the car |
+| Received, sent | `/proc/net/dev` for `wlan0`, else the non-public `TrafficStats.getRxBytes(iface)` / `getTxBytes(iface)` | counters readable in the car [Confirmed]; not yet tested with a connection |
 | Data used this month | public `NetworkStatsManager.querySummaryForDevice(TYPE_WIFI, …)` | [Likely], not yet checked in the car |
 | Used for internet | compare with `ConnectivityManager.getActiveNetwork()` | public API |
 | IPv4 address | `LinkProperties.getLinkAddresses()` | public API |

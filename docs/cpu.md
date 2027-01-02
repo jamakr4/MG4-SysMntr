@@ -1,23 +1,23 @@
 # CPU
 
-As of 2027-01-01. **[Confirmed]** proven in code or in the car, **[Likely]** well-founded, **[Open]** still to be checked.
+As of 2027-01-02. **[Confirmed]** proven in code or in the car, **[Likely]** well-founded, **[Open]** still to be checked.
 
 ## Hardware
 
 - MediaTek MT2712, six cores. [Confirmed] Reported platform: `mediatek/mt2712_saic_eh32`, Android 9.
-- Split into 2 × Cortex-A72 + 4 × Cortex-A35. [Likely] Not looked up; check `/proc/cpuinfo` in the car.
+- Split into 2 × Cortex-A72 + 4 × Cortex-A35. [Confirmed] by MediaTek
 
 ## Values and sources
 
 | Value | Source | Status |
 |---|---|---|
-| Total usage | `HardwarePropertiesManager.getCpuUsages()`, else `/proc/stat` | implemented in the 360 camera overlay [Confirmed]; which one works in the car: [Open] |
-| Usage per core | `getCpuUsages()` returns one entry per core; the 360 camera app only sums them | [Likely] |
-| Temperature | thermal HAL, else sysfs (see below) | solved in the car [Confirmed]; which one works: [Open] |
-| Load (1 min) | `/proc/loadavg`, first field | implemented in the overlay [Confirmed] |
+| Total usage | `HardwarePropertiesManager.getCpuUsages()`, else `/proc/stat` | works in the car [Confirmed]; which of the two: [Open] |
+| Usage per core | `getCpuUsages()` returns one entry per core | works in the car for all six cores [Confirmed] |
+| Temperature | thermal HAL, else sysfs (see below) | works in the car, matches the 360 camera overlay [Confirmed]; which of the two: [Open] |
+| Load (1 min) | `/proc/loadavg`, first field | **not readable** in the car [Confirmed] |
 | Usage of our own app | `Process.getElapsedCpuTime()` | implemented in the overlay [Confirmed] |
-| Clock speed | `/sys/devices/system/cpu/cpu*/cpufreq/scaling_cur_freq` | [Open] |
-| Usage per process | `/proc/<pid>/stat` | [Open], see below |
+| Clock speed | `/sys/devices/system/cpu/cpu*/cpufreq/scaling_cur_freq` | readable in the car [Confirmed]; the highest core always showed 1.60 GHz in the first test |
+| Usage per process | `/proc/<pid>/stat` | **not readable** in the car [Confirmed], see below |
 | Uptime | `SystemClock.elapsedRealtime()` | public API |
 
 ## Calculating usage
@@ -55,5 +55,5 @@ CPU, RAM and load every second; temperature and PSS only on every fifth sample. 
 
 ## Open points
 
-- **Processes:** Android hides other processes in `/proc` (`hidepid`), in some cases even from the system UID. [Likely] Without this access there is no CPU column in the processes tab.
+- **Processes:** Android hides other processes in `/proc`, even from the system UID. [Confirmed] in the car, the CPU column stays empty. Possible replacement: the output of the system service `cpuinfo` (`dumpsys cpuinfo`), which also contains the load. [Open]
 - Clock speed per core, and whether sleeping cores are missing or `null` in `getCpuUsages()`.
