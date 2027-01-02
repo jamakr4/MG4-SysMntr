@@ -108,6 +108,7 @@ class ResourcePages(private val context: Context) {
                 Stat(text(R.string.in_use), format.bytes(used)),
                 Stat(text(R.string.available), format.bytes(memory.availableBytes)),
                 Stat(text(R.string.cache), format.bytes(memory.cacheBytes)),
+                Stat(text(R.string.free), format.bytes(memory.freeBytes)),
                 Stat(text(R.string.zram_used), format.bytes(memory.swapUsedBytes)),
                 Stat(text(R.string.memory_pressure), when (memory.low) {
                     true -> text(R.string.pressure_high)
