@@ -1,0 +1,100 @@
+name: Release
+
+# A tag push builds, tests and signs the APK, then opens a *draft* release with the APK
+# and its .sha256 file. Publishing stays a human decision: review the notes and press
+# "Publish release". A manual run only builds the signed APK as an artifact.
+#
+# Signing uses the platform key the car accepts. It is not part of this repository; the
+# secrets PLATFORM_PK8_BASE64 and PLATFORM_X509_PEM_BASE64 hold both files as base64.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Read the version and check the tag
+        run: |
+          version="$(sed -n 's/^ *versionName = "\(.*\)".*/\1/p' app/build.gradle.kts | head -n 1)"
+          [[ "$version" =~ ^[A-Za-z0-9._-]+$ ]] \
+            || { echo "::error::No valid versionName in app/build.gradle.kts"; exit 1; }
+          if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match versionName $version (expected v$version)"
+            exit 1
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          echo "APK=MG4-SysMntr-v$version-platform.apk" >> "$GITHUB_ENV"
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Unit tests and release build
+        run: ./gradlew --no-daemon testDebugUnitTest assembleRelease
+
+      - name: Sign, verify and hash
+        env:
+          PLATFORM_PK8_BASE64: ${{ secrets.PLATFORM_PK8_BASE64 }}
+          PLATFORM_X509_PEM_BASE64: ${{ secrets.PLATFORM_X509_PEM_BASE64 }}
+          # Public certificate the head unit trusts; a wrong secret fails here instead of in the car.
+          CERT_SHA256: c8a2e9bccf597c2fb6dc66bee293fc13f2fc47ec77bc6b2b0d52c11f51192ab8
+        run: |
+          if [ -z "$PLATFORM_PK8_BASE64" ] || [ -z "$PLATFORM_X509_PEM_BASE64" ]; then
+            echo "::error::Set the secrets PLATFORM_PK8_BASE64 and PLATFORM_X509_PEM_BASE64."
+            exit 1
+          fi
+          keys="$(mktemp -d)"
+          trap 'rm -rf "$keys"' EXIT
+          # Tolerate newlines and spaces in the secrets.
+          printf '%s' "$PLATFORM_PK8_BASE64" | tr -d '[:space:]' | base64 -d > "$keys/platform.pk8"
+          printf '%s' "$PLATFORM_X509_PEM_BASE64" | tr -d '[:space:]' | base64 -d > "$keys/platform.x509.pem"
+
+          tools="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n 1)"
+          mkdir -p dist
+          "$tools/zipalign" -p 4 app/build/outputs/apk/release/app-release-unsigned.apk "$keys/aligned.apk"
+          "$tools/apksigner" sign --key "$keys/platform.pk8" --cert "$keys/platform.x509.pem" \
+            --v1-signing-enabled true --v2-signing-enabled true --v4-signing-enabled false \
+            --out "dist/$APK" "$keys/aligned.apk"
+
+          "$tools/apksigner" verify --min-sdk-version 28 --print-certs "dist/$APK" > "$keys/certs.txt"
+          grep -qi "certificate SHA-256 digest: $CERT_SHA256" "$keys/certs.txt" \
+            || { echo "::error::The APK is not signed with the platform certificate of the head unit."; exit 1; }
+          (cd dist && sha256sum "$APK" | tee "$APK.sha256" >> "$GITHUB_STEP_SUMMARY")
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: release-apk
+          path: dist/
+          if-no-files-found: error
+
+      - name: Open a draft release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          # Everything before 1.0 is an early version.
+          prerelease=()
+          [[ "$VERSION" == 0.* ]] && prerelease=(--prerelease)
+          gh release create "$GITHUB_REF_NAME" dist/* --draft --verify-tag --generate-notes \
+            --title "MG4-SysMntr $GITHUB_REF_NAME" "${prerelease[@]}"
