@@ -65,6 +65,10 @@ class StorageReader {
 
     fun diagnostics() = buildString {
         appendLine("/proc/diskstats readable: ${readFile("/proc/diskstats") != null}, device: ${previous?.device}")
+        // Possible replacements if /proc/diskstats is blocked
+        for (path in listOf("/sys/block/mmcblk0/stat", "/sys/block/sda/stat", "/proc/vmstat")) {
+            appendLine("$path readable: ${readFile(path) != null}")
+        }
         appendLine("block devices: ${listNames("/sys/block").filterNot { it.startsWith("loop") || it.startsWith("ram") }}")
     }
 }

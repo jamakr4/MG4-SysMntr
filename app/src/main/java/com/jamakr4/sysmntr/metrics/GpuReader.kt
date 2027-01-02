@@ -20,6 +20,7 @@ class GpuReader(private val thermal: ThermalReader) {
 
     fun diagnostics() = buildString {
         appendLine("usage file: $usageFile, devfreq: ${listNames(DEVFREQ)}")
+        for (path in DIRECTORIES) appendLine("$path: ${listNames(path).take(20)}")
         for (path in GED_FILES + RAW_CANDIDATES) {
             appendLine("$path: ${readFile(path)?.trim()?.take(160)?.replace('\n', '|') ?: "not readable"}")
         }
@@ -32,7 +33,13 @@ class GpuReader(private val thermal: ThermalReader) {
             "/sys/kernel/ged/hal/gpu_utilization",
             "/sys/kernel/debug/ged/hal/gpu_utilization",
         )
+        private val DIRECTORIES = listOf(
+            "/proc/mali", "/proc/mtk_mali", "/proc/gpufreq", "/sys/kernel/ged/hal", "/sys/module/ged/parameters",
+            "/sys/class/misc/mali0/device",
+        )
         private val RAW_CANDIDATES = listOf(
+            "/proc/gpufreq/gpufreq_var_dump",
+            "/sys/module/ged/parameters/gpu_loading",
             "/proc/mali/utilization",
             "/proc/mtk_mali/utilization",
             "/sys/class/misc/mali0/device/utilization",
