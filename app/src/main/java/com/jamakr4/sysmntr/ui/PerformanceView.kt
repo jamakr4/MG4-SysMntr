@@ -263,6 +263,11 @@ private class CompositionView(private val ui: Ui) : LinearLayout(ui.context) {
         setText(label)
         gravity = Gravity.CENTER_VERTICAL
         setPadding(ui.px(14), 0, 0, 0)
+        // A narrow part stays without a label instead of showing a cut-off one.
+        addOnLayoutChangeListener { view, left, _, right, _, _, _, _, _ ->
+            val needed = paint.measureText(text.toString()) + 2 * view.paddingLeft
+            setTextColor(ui.color(if (right - left >= needed) R.color.text else R.color.transparent))
+        }
     }
 
     fun render(composition: Composition, color: Int) {
