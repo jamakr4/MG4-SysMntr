@@ -3,6 +3,7 @@ package com.jamakr4.sysmntr.ui
 import android.content.Context
 import android.os.Build
 import com.jamakr4.sysmntr.R
+import com.jamakr4.sysmntr.metrics.GpuMetrics
 import com.jamakr4.sysmntr.metrics.History
 import com.jamakr4.sysmntr.metrics.NetworkMetrics
 import com.jamakr4.sysmntr.metrics.Series
@@ -64,8 +65,8 @@ class ResourcePages(private val context: Context) {
                 null -> Format.NONE
             },
         ),
-        // No public API: the tile only exists where the driver reveals the usage.
-        if (snapshot.gpu.usage != null) gpu(snapshot, history) else null,
+        // No public API: the tile only exists if the system reveals at least one value.
+        if (snapshot.gpu != GpuMetrics()) gpu(snapshot, history) else null,
     )
 
     private fun cpu(snapshot: Snapshot, history: History): ResourcePage {
@@ -195,9 +196,11 @@ class ResourcePages(private val context: Context) {
 
     private fun gpu(snapshot: Snapshot, history: History): ResourcePage {
         val gpu = snapshot.gpu
-        val chart = percentChart(R.string.usage_percent, history.gpu.values)
+        val chart = if (gpu.usage != null) percentChart(R.string.usage_percent, history.gpu.values)
+        else Chart(text(R.string.temperature), format.celsius(100f), 100f, history.gpuTemperature.values)
         return ResourcePage(
-            Resource.GPU, text(R.string.gpu), "ARM Mali", format.percent(gpu.usage),
+            Resource.GPU, text(R.string.gpu), "Mali-T880 MP4",
+            join(gpu.usage?.let(format::percent), gpu.clockMhz?.let(format::gigahertz), gpu.temperature?.let(format::celsius)),
             context.getColor(R.color.graph_gpu), chart, listOf(chart),
             listOf(
                 Stat(text(R.string.usage), format.percent(gpu.usage)),

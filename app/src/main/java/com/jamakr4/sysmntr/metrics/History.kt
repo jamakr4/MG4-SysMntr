@@ -29,6 +29,7 @@ class History {
     val wifiReceived = Series()
     val wifiSent = Series()
     val gpu = Series()
+    val gpuTemperature = Series()
     /** Rounds since the start; moves the grid along with the graph. */
     var ticks = 0
         private set
@@ -47,6 +48,7 @@ class History {
         wifiReceived.add(snapshot.wifi.receivedBytesPerSecond)
         wifiSent.add(snapshot.wifi.sentBytesPerSecond)
         gpu.add(snapshot.gpu.usage)
+        gpuTemperature.add(snapshot.gpu.temperature)
     }
 
     fun clear() {
@@ -54,6 +56,7 @@ class History {
         cores.clear()
         listOf(
             cpu, memory, storageActive, storageRead, storageWrite, mobileReceived, mobileSent, wifiReceived, wifiSent, gpu,
+            gpuTemperature,
         ).forEach { it.clear() }
     }
 }
